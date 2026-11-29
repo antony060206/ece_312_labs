@@ -3,6 +3,7 @@
  * Name: Antony Feng, Komaldeep Taggar
  * CCID: zfeng8, ktaggar
  */
+#define F_CPU 1000000UL
 
 #include <stdbool.h>
 #include <stdint.h>

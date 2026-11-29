@@ -5,7 +5,7 @@
  * Created on November 28, 2026, 1:41 PM
  */
 
-#define F_CPU = 1000000UL;
+#define F_CPU 1000000UL
 
 #include <stdlib.h>
 #include <avr/io.h>
@@ -32,14 +32,10 @@ int main(void) {
     // initiate all modules
     init();
     
-    //wait for user to hit joystick button to start / reset gam
-    while(// waiting for game to start){
-    
-    }
     
     
-    for(;;){
+    for(;;) {
         // currently infinite loop
-    }
+    };
 }
 
