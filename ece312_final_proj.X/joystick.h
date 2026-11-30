@@ -13,6 +13,7 @@ void joystick_init(void);
 int16_t joystick_conversion(uint16_t pos, uint16_t centre);
 int16_t joystick_read(uint16_t channel);
 void joystick_calibrate(void);
+int joystick_pushdown(void);
 
 int16_t joystick_x(void);
 int16_t joystick_y(void);

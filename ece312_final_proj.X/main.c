@@ -22,20 +22,15 @@ void init(void){
     seven_seg_init();
     buzzer_init();
     joystick_init();
+    joystick_calibrate();  
     lcd_init();
     
 }
 
 // start of main program
 int main(void) {
-    
-    // initiate all modules
     init();
-    
-    
-    
-    for(;;) {
-        // currently infinite loop
-    };
-}
 
+    
+    
+}
