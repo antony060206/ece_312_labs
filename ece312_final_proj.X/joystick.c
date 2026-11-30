@@ -77,4 +77,4 @@ int joystick_pushdown(void) {
 
 // main.c calls these 2 functions to get the percentage of the ADC. 
 int16_t joystick_x(void) { return joystick_conversion(joystick_read(ADC_VRX), x_center); }
-int16_t joystick_y(void) { return -joystick_conversion(joystick_read(ADC_VRY), y_center); }
+int16_t joystick_y(void) { return joystick_conversion(joystick_read(ADC_VRY), y_center); }
