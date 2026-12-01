@@ -1,6 +1,6 @@
 /* 
  * File:   main.c
- * Author: zfeng8
+ * Author: zfeng8, ktaggar
  *
  * Created on November 28, 2026, 1:41 PM
  */
@@ -19,8 +19,9 @@
 #include "snake.h"
 
 #define SPEED 100 // game moves every 15 loops (~150 ms)
-#define BEEP_LOOPS 50 // ~0.5s beep
+#define BEEP_LOOPS 50 // ~0.5s per beep
 
+// Define numbers as states for readability
 #define STATE_WAIT 0 // "Press to Start"
 #define STATE_PLAY 1
 #define STATE_OVER 2 // game over state or you win
@@ -37,8 +38,11 @@ void init(void){
 
 // takes the joy_stick and converts it to direction
 uint8_t read_dir(void) {
-    int16_t jx = joystick_x();
-    int16_t jy = joystick_y();
+    int16_t jx = joystick_x(); // Read x axis
+    int16_t jy = joystick_y(); // Read y axis
+    
+    // Must push the joystick more then halfway in each direction, so light touches, jitters, and joystick drift dont count.
+    // Left and right are checked first so if diagonal pushed on joystick then the snake goes left or right
     if (jy < -50) return DIR_LEFT; // defined in snake.h
     if (jy >  50) return DIR_RIGHT;
     if (jx >  50) return DIR_UP;
@@ -48,7 +52,7 @@ uint8_t read_dir(void) {
 
 // show a 2 line message in the center of the screen
 void show_message(const char *line1, const char *line2){
-    lcd_clear();
+    lcd_clear(); // Clear buffer
     lcd_string((84 - 6 * strlen(line1)) / 2, 2, line1);
     lcd_string((84 - 6 * strlen(line2)) / 2, 3, line2);
     lcd_flush();
@@ -59,11 +63,11 @@ void show_message(const char *line1, const char *line2){
 int main(void) {
     init();
     
-    uint8_t state = STATE_WAIT;
-    uint8_t  loops = 0;
-    uint8_t  beep_left = 0;
-    uint8_t  was_pressed = 0;
-    uint16_t seed = 0;
+    uint8_t state = STATE_WAIT; // Which state we are in the game
+    uint8_t  loops = 0; // Count passes until next snake move
+    uint8_t  beep_left = 0; // Count passes until the beep stops
+    uint8_t  was_pressed = 0; // Remebers the button state from last time
+    uint16_t seed = 0; // Counter used to make random numbers
     
     show_message("PRESS TO", "START");
     
@@ -76,7 +80,7 @@ int main(void) {
     
     // button: start or restart, once per press
     uint8_t pressed = joystick_pushdown();
-    if (pressed && !was_pressed) {
+    if (pressed && !was_pressed) { // Check if pressed currently, and was not pressed before
         if (state == STATE_WAIT) srand(seed);   // random apples each game
         snake_reset();
         state = STATE_PLAY;
@@ -107,7 +111,7 @@ int main(void) {
                     state = STATE_OVER;
                 } else if (r == STEP_WIN) {
                     show_message("YOU WIN", "");
-                    state = STATE_OVER;
+                    state = STATE_OVER; // In STATE_OVER nothing else happens, loop keeps running so press down on joystick to start new game.
                 } else {
                     lcd_clear();
                     snake_draw();
