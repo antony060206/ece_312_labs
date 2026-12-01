@@ -34,15 +34,15 @@ void joystick_init(void){
 // convert int to percentage from a range of: -100 to +100.
 int16_t joystick_conversion(uint16_t pos, uint16_t centre)
 {
-    int16_t d = (int16_t)pos - (int16_t)centre;
+    int16_t d = (int16_t)pos - (int16_t)centre; // Get how far the joystick is pushed
     int16_t pct;
     
-    if (d >= 0) pct = ((int32_t)d * 100) / (1023 - centre);
-    else pct = ((int32_t)d * 100) / centre;
+    if (d >= 0) pct = ((int32_t)d * 100) / (1023 - centre); // Positive value pushes (above centre)
+    else pct = ((int32_t)d * 100) / centre; // Negative value pushes (below centre)
 
-    if (pct >  100) pct =  100;
+    if (pct >  100) pct =  100; // Set the maximum bounds, and any value beyond the bound is set to the maximum tolerated value.
     if (pct < -100) pct = -100;
-    if (pct > -DEADBAND && pct < DEADBAND) pct = 0;
+    if (pct > -DEADBAND && pct < DEADBAND) pct = 0; // Applies a deadband (i.e. anything with +- 2 becomes 0, to prevent any joystick drift from counting as movement).
 
     return pct;
 }
