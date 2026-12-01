@@ -1,3 +1,8 @@
+/* 
+ * File:   snake.c
+ * Author: zfeng8, ktaggar
+ *
+ */
 
 #include <stdlib.h>
 #include "snake.h"
@@ -42,11 +47,11 @@ void snake_reset(void) {
 
 // set direction of the snake but check
 void snake_set_dir(uint8_t d) {
-    if (d == DIR_NONE) {    
+    if (d == DIR_NONE) {    // DIR_NONE means that the joystick is centred, so it keeps the old direction
         return;
     }
     
-    // can't turn straight back into the snake itself
+    // can't turn straight back into the snake itself (i.e. no 180 degree turns)
     if ((d == DIR_UP && last_dir == DIR_DOWN) || (d == DIR_DOWN  && last_dir == DIR_UP) || (d == DIR_LEFT  && last_dir == DIR_RIGHT) || (d == DIR_RIGHT && last_dir == DIR_LEFT)) {
         return;
     }
@@ -79,7 +84,7 @@ uint8_t snake_step(void) {
     uint8_t ate = (nx == ax && ny == ay);
     if (ate) len++;
     
-    // move
+    // move the body, starting at the tail so the head gets the new position
      for (uint16_t i = len - 1; i > 0; i--) {
         sx[i] = sx[i - 1];
         sy[i] = sy[i - 1];
@@ -87,7 +92,7 @@ uint8_t snake_step(void) {
     sx[0] = nx;
     sy[0] = ny;
     
-    // check if snake hits itself
+    // check if snake hits itself, this check is done after the move so that the snake can move to where the tail was just at.
     for (uint16_t i = 1; i < len; i++)
         if (sx[i] == nx && sy[i] == ny) return STEP_DEAD;
     
