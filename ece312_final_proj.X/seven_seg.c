@@ -1,3 +1,9 @@
+/* 
+ * File: seven_seg.c
+ * Name: Antony Feng, Komaldeep Taggar
+ * CCID: zfeng8, ktaggar
+ */
+
 //source file for the seven_segment display
 
 #define F_CPU 1000000UL
@@ -7,7 +13,7 @@
 
 #include "seven_seg.h"
 
-// segments  patter for 0-9
+// segments pattern for 0-9   0   1     2    3    4   5    6    7    8    9
 const uint8_t digits[10] = {0x3F,0x06,0x5B,0x4F,0x66,0x6D,0x7D,0x07,0x7F,0x6F};
 uint8_t score; 
 

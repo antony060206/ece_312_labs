@@ -1,7 +1,7 @@
 /* 
- * File:   main.c
- * Author: zfeng8, ktaggar
- *
+ * File: main.c
+ * Author: Antony Feng, Komaldeep Taggar
+ * CCID: zfeng8, ktaggar
  * Created on November 28, 2026, 1:41 PM
  */
 
@@ -18,7 +18,7 @@
 #include "seven_seg.h"
 #include "snake.h"
 
-#define SPEED 100 // game moves every 15 loops (~150 ms)
+#define SPEED 100 // game moves every 10 loops (~100 ms)
 #define BEEP_LOOPS 50 // ~0.5s per beep
 
 // Define numbers as states for readability
@@ -66,7 +66,7 @@ int main(void) {
     uint8_t state = STATE_WAIT; // Which state we are in the game
     uint8_t  loops = 0; // Count passes until next snake move
     uint8_t  beep_left = 0; // Count passes until the beep stops
-    uint8_t  was_pressed = 0; // Remebers the button state from last time
+    uint8_t  was_pressed = 0; // Remembers the button state from last time
     uint16_t seed = 0; // Counter used to make random numbers
     
     show_message("PRESS TO", "START");
@@ -80,7 +80,7 @@ int main(void) {
     
     // button: start or restart, once per press
     uint8_t pressed = joystick_pushdown();
-    if (pressed && !was_pressed) { // Check if pressed currently, and was not pressed before
+    if (pressed && !was_pressed && state != STATE_PLAY) { // Check if pressed currently, and was not pressed before AND NOT CURRENT PLAYING THE GAME
         if (state == STATE_WAIT) srand(seed);   // random apples each game
         snake_reset();
         state = STATE_PLAY;

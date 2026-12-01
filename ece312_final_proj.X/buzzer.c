@@ -1,3 +1,9 @@
+/* 
+ * File: buzzer.c
+ * Name: Antony Feng, Komaldeep Taggar
+ * CCID: zfeng8, ktaggar
+ */
+
 #define F_CPU 1000000UL
 #include <avr/io.h>
 #include <stdlib.h>
@@ -9,7 +15,7 @@
 void buzzer_init(void){
     DDRB |= (1 << PB1);  
     TCCR1A = 0;
-    TCCR1B = (1 << WGM12) | (1 << CS10); // CTC mode, prescalling = 8
+    TCCR1B = (1 << WGM12) | (1 << CS10); // CTC mode, pre-scaling = 1
     OCR1A = 124;
 }
 

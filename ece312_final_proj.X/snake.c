@@ -1,7 +1,7 @@
 /* 
- * File:   snake.c
- * Author: zfeng8, ktaggar
- *
+ * File: snake.c
+ * Author: Antony Feng, Komaldeep Taggar
+ * CCID: zfeng8, ktaggar
  */
 
 #include <stdlib.h>
@@ -99,7 +99,7 @@ uint8_t snake_step(void) {
     // update scoring
     if (ate) {
         score++;
-        if (len >= MAX_LEN) return STEP_WIN;   // filled the whole screen
+        if (len >= MAX_LEN) return STEP_WIN;   // win condition
         place_apple();
         return STEP_ATE;
     }

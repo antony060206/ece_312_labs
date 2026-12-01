@@ -1,5 +1,5 @@
 /* 
- * File:   joystick.c
+ * File: joystick.c
  * Name: Antony Feng, Komaldeep Taggar
  * CCID: zfeng8, ktaggar
  */

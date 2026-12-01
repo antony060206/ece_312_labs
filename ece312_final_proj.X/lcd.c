@@ -1,7 +1,7 @@
 /* 
- * File:   lcd.c
- * Author: zfeng8, ktaggar
- *
+ * File: lcd.c
+ * Name: Antony Feng, Komaldeep Taggar
+ * CCID: zfeng8, ktaggar
  */
 
 #define F_CPU 1000000UL
@@ -46,7 +46,7 @@ void lcd_init(void){
     
     //initiation command for LCD
     lcd_cmd(0x21);   // extended instruction set. Can change the contrast, bias, and etc.
-    lcd_cmd(0xBF);   // Adjust constrast.
+    lcd_cmd(0xBF);   // Adjust contrast.
     lcd_cmd(0x04);   // temperature coefficient, stops contrast drifting as it warms up.
     lcd_cmd(0x14);   // Adjust bias 1:48, this affects how sharp the pixels look. 
     lcd_cmd(0x20);   // Switch back to basic instruction set
@@ -93,7 +93,7 @@ void lcd_set_pixel(uint8_t x, uint8_t y, uint8_t on) {
 
 
 void lcd_fill_rect(uint8_t x, uint8_t y, uint8_t w, uint8_t h, uint8_t on) {
-    for (uint8_t i = 0; i < w; i++) // every column of the box
+    for (uint8_t i = 0; i < w; i++) //  every column of the box
         for (uint8_t j = 0; j < h; j++) // every row of the box
             lcd_set_pixel(x + i, y + j, on);
 }
@@ -124,7 +124,7 @@ void lcd_string(uint8_t x, uint8_t row, const char *s) {
             if (letters[k] == *s)
                 for (uint8_t i = 0; i < 5; i++)
                     fb[row * 84 + x + i] = font[k][i];   // copy its 5 columns
-        x += 6;                                // next letter position
-        s++;                                   // next character
+        x += 6; // next letter position
+        s++; // next character
     }
 }
